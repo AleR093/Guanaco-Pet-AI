@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
-/* Dark-only theme */
+/* Tema oscuro "galería": carbón, marfil, añil y acentos dorado/terracota */
 :root {
   color-scheme: dark;
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #111113;
+  --foreground: #faf8f5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-anil: #1b365d;
+  --color-anil-claro: #274b7d;
+  --color-oro: #c9a45c;
+  --color-terracota: #c9785a;
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
 }

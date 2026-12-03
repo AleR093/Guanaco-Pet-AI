@@ -107,7 +107,7 @@ export default function PetTransformer() {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 px-4 py-3">
         <span className="flex items-center gap-2 font-bold text-white" aria-live="polite">
           Tokens disponibles:
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD100] px-3 py-0.5 text-zinc-900">
+          <span className="inline-flex items-center gap-1 rounded-full bg-oro px-3 py-0.5 text-zinc-900">
             <Zap className="h-4 w-4 fill-current" />
             {tokensReady ? `${tokens}/${MAX_TOKENS}` : `–/${MAX_TOKENS}`}
           </span>
@@ -119,8 +119,8 @@ export default function PetTransformer() {
 
       {/* 1. Upload */}
       <section aria-labelledby="step-1">
-        <h3 id="step-1" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-[#FFD100]">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#FFD100] text-sm text-zinc-900">1</span>
+        <h3 id="step-1" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-oro">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-oro text-sm text-zinc-900">1</span>
           Subí la foto de tu bicho
         </h3>
         <div
@@ -136,7 +136,7 @@ export default function PetTransformer() {
           }}
           className={clsx(
             "relative overflow-hidden rounded-3xl border-2 border-dashed transition",
-            dragging ? "border-[#FFD100] bg-[#FFD100]/10" : "border-[#0047AB] bg-zinc-900",
+            dragging ? "border-oro bg-oro/10" : "border-anil bg-zinc-900",
           )}
         >
           {preview ? (
@@ -146,7 +146,7 @@ export default function PetTransformer() {
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-[#0047AB] px-4 py-2 text-sm font-bold text-white shadow-lg"
+                className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-anil px-4 py-2 text-sm font-bold text-white shadow-lg"
               >
                 <RefreshCw className="h-4 w-4" /> Cambiar foto
               </button>
@@ -157,7 +157,7 @@ export default function PetTransformer() {
               onClick={() => inputRef.current?.click()}
               className="flex w-full flex-col items-center gap-2 px-6 py-12 text-center"
             >
-              <span className="grid h-16 w-16 place-items-center rounded-full bg-[#0047AB]/30 text-[#FFD100]">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-anil/30 text-oro">
                 <ImagePlus className="h-8 w-8" />
               </span>
               <span className="text-lg font-bold text-white">Arrastrá la foto aquí</span>
@@ -179,7 +179,7 @@ export default function PetTransformer() {
         <div role="status" className="mt-2 text-sm font-medium">
           {detect === "checking" && (
             <p className="flex items-center gap-2 text-zinc-300">
-              <ScanSearch className="h-4 w-4 animate-pulse text-[#FFD100]" /> Buscando a tu bicho en la foto…
+              <ScanSearch className="h-4 w-4 animate-pulse text-oro" /> Buscando a tu bicho en la foto…
             </p>
           )}
           {detect === "ok" && <p className="text-emerald-400">✅ ¡Mascota detectada! Todo chivo.</p>}
@@ -203,8 +203,8 @@ export default function PetTransformer() {
 
       {/* 2. Styles */}
       <section aria-labelledby="step-2">
-        <h3 id="step-2" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-[#FFD100]">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#FFD100] text-sm text-zinc-900">2</span>
+        <h3 id="step-2" className="mb-3 flex items-center gap-2 text-lg font-extrabold text-oro">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-oro text-sm text-zinc-900">2</span>
           Elegí el estilo
         </h3>
         <div role="tablist" aria-label="Categorías de estilo" className="mb-3 flex gap-2">
@@ -221,7 +221,9 @@ export default function PetTransformer() {
               className={clsx(
                 "flex-1 rounded-full border-2 px-4 py-2 text-sm font-extrabold transition active:scale-95",
                 g.id === group
-                  ? "border-[#FFD100] bg-[#FFD100] text-zinc-900"
+                  ? g.id === "patria"
+                    ? "border-terracota bg-terracota text-zinc-950"
+                    : "border-oro bg-oro text-zinc-950"
                   : "border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600",
               )}
             >
@@ -242,7 +244,7 @@ export default function PetTransformer() {
                 className={clsx(
                   "rounded-2xl border-2 p-4 text-left transition active:scale-95",
                   active
-                    ? "border-[#FFD100] bg-[#0047AB] text-white shadow-lg"
+                    ? "border-oro bg-anil text-white shadow-lg"
                     : "border-zinc-800 bg-zinc-900 hover:border-zinc-600",
                 )}
               >
@@ -258,7 +260,7 @@ export default function PetTransformer() {
       </section>
 
       {/* 3. CTA */}
-      <div className="sticky bottom-3 z-10">
+      <div className="sticky bottom-3 z-10 [body:has([data-cookie])_&]:bottom-24">
         {noTokens && (
           <p role="alert" className="mb-2 rounded-2xl border border-red-900 bg-red-950 p-3 text-center text-sm font-semibold text-red-200">
             ¡Te quedaste sin intentos por esta ronda! Tus {MAX_TOKENS} tokens se recargarán en {formatWait(msLeft)}.
@@ -268,9 +270,9 @@ export default function PetTransformer() {
           type="button"
           disabled={!ready}
           onClick={transform}
-          className="w-full rounded-2xl bg-[#FFD100] py-4 text-lg font-extrabold text-zinc-900 shadow-xl transition enabled:hover:bg-[#f2c600] enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+          className="w-full rounded-2xl border border-white/15 bg-anil py-4 text-lg font-extrabold text-white shadow-xl transition enabled:hover:bg-anil-claro enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
         >
-          Transformar mi bicho 🚀 <span className="text-sm font-bold">(gratis · 1 token)</span>
+          Transformar mi bicho 🚀 <span className="block text-sm font-bold sm:inline">(gratis · 1 token)</span>
         </button>
         {hint && !noTokens && <p className="mt-2 text-center text-xs text-zinc-400">{hint} para activar el botón</p>}
       </div>
@@ -283,7 +285,7 @@ export default function PetTransformer() {
 
       {phase === "generating" && (
         <p role="status" className="flex items-center justify-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 p-5 font-bold text-zinc-200">
-          <Loader2 className="h-5 w-5 animate-spin text-[#FFD100]" /> Convirtiendo a tu bicho en {selected?.name}…
+          <Loader2 className="h-5 w-5 animate-spin text-oro" /> Convirtiendo a tu bicho en {selected?.name}…
         </p>
       )}
 

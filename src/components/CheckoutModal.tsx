@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bitcoin, CheckCircle2, CreditCard, Loader2, MessageCircle, Smartphone, X } from "lucide-react";
 import { clsx } from "clsx";
+import { WHATSAPP } from "@/lib/whatsapp";
 import { calcTotals, DEPARTAMENTOS, FREE_SHIPPING_MIN, usd, type FrameOption } from "@/data/frames";
 
 type MethodId = "card" | "chivo" | "payphone";
@@ -22,10 +23,8 @@ interface Props {
   imageUrl?: string | null;
 }
 
-const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-
 const field =
-  "w-full rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-white placeholder:text-zinc-500 focus:border-[#FFD100] focus:outline-none";
+  "w-full rounded-xl border border-zinc-700 bg-zinc-800 px-3 py-2.5 text-white placeholder:text-zinc-500 focus:border-oro focus:outline-none";
 
 export default function CheckoutModal({ open, ...rest }: Props) {
   // Mounting only while open resets the internal state on every opening.
@@ -76,7 +75,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
     timer.current = setTimeout(async () => {
       setStatus("success");
       const confetti = (await import("canvas-confetti")).default;
-      const colors = ["#0047AB", "#FFD100", "#FFFFFF"];
+      const colors = ["#1B365D", "#C9A45C", "#FAF8F5"];
       confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors });
       setTimeout(() => {
         confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors });
@@ -132,7 +131,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
         {status === "success" ? (
           <div className="flex flex-col items-center py-6 text-center">
             <CheckCircle2 className="h-16 w-16 text-emerald-400" />
-            <h2 id="checkout-title" className="mt-4 text-2xl font-extrabold text-[#FFD100]">
+            <h2 id="checkout-title" className="mt-4 text-2xl font-extrabold text-oro">
               ¡Pedido listo, vos! 🎉
             </h2>
             <p className="mt-2 text-zinc-400">
@@ -165,7 +164,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
           <>
             <div className="flex items-start justify-between">
               <div>
-                <h2 id="checkout-title" className="text-xl font-extrabold text-[#FFD100]">
+                <h2 id="checkout-title" className="text-xl font-extrabold text-oro">
                   Tu pedido 🖼️
                 </h2>
                 <p className="text-sm text-zinc-500">Pago simulado, no se cobra nada.</p>
@@ -180,7 +179,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
               </button>
             </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-zinc-700 bg-[#0047AB]/20 px-4 py-3">
+            <div className="mt-4 flex items-center justify-between rounded-2xl border border-zinc-700 bg-anil/20 px-4 py-3">
               <span>
                 <span className="block font-bold">
                   {option.framed ? `Cuadro ${option.name}` : "Impresión sin marco"}
@@ -189,7 +188,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
                   {option.size} · {option.use}
                 </span>
               </span>
-              <span className="text-xl font-extrabold text-[#FFD100]">{usd(option.price)}</span>
+              <span className="text-xl font-extrabold text-oro">{usd(option.price)}</span>
             </div>
 
             <fieldset disabled={busy} className="mt-5 space-y-3">
@@ -236,13 +235,13 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
                 </dd>
               </div>
               {!totals.freeShipping && (
-                <p className="text-xs text-[#FFD100]">
+                <p className="text-xs text-oro">
                   Envío gratis en pedidos de {usd(FREE_SHIPPING_MIN)} o más.
                 </p>
               )}
               <div className="flex justify-between border-t border-zinc-700 pt-2 text-base font-extrabold">
                 <dt>Total</dt>
-                <dd className="text-[#FFD100]">{totals.total === null ? "—" : usd(totals.total)}</dd>
+                <dd className="text-oro">{totals.total === null ? "—" : usd(totals.total)}</dd>
               </div>
             </dl>
 
@@ -259,13 +258,13 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
                     onClick={() => setMethod(id)}
                     className={clsx(
                       "flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition",
-                      active ? "border-[#FFD100] bg-[#0047AB]/20" : "border-zinc-700 hover:border-zinc-500",
+                      active ? "border-oro bg-anil/20" : "border-zinc-700 hover:border-zinc-500",
                     )}
                   >
                     <span
                       className={clsx(
                         "grid h-11 w-11 shrink-0 place-items-center rounded-xl",
-                        active ? "bg-[#0047AB] text-white" : "bg-zinc-800 text-zinc-400",
+                        active ? "bg-anil text-white" : "bg-zinc-800 text-zinc-400",
                       )}
                     >
                       <Icon className="h-5 w-5" />
@@ -277,7 +276,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
                     <span
                       className={clsx(
                         "h-5 w-5 rounded-full border-2",
-                        active ? "border-[#FFD100] bg-[#FFD100]" : "border-zinc-600",
+                        active ? "border-oro bg-oro" : "border-zinc-600",
                       )}
                     />
                   </button>
@@ -288,7 +287,7 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
             <button
               onClick={pay}
               disabled={busy}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFD100] py-3.5 text-lg font-extrabold text-zinc-900 shadow-md transition hover:bg-[#f2c600] disabled:opacity-70"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-anil py-3.5 text-lg font-extrabold text-white shadow-md transition hover:bg-anil-claro disabled:opacity-70"
             >
               {busy ? (
                 <>
@@ -298,6 +297,11 @@ function ModalBody({ onClose, option, styleName, imageUrl }: Omit<Props, "open">
                 totals.total === null ? "Pagar" : `Pagar ${usd(totals.total)}`
               )}
             </button>
+            <p className="mt-3 text-center text-xs text-zinc-500">
+              Al pedir aceptás los{" "}
+              <a href="/terminos" target="_blank" className="underline">Términos</a> y la{" "}
+              <a href="/privacidad" target="_blank" className="underline">Política de Privacidad</a>.
+            </p>
           </>
         )}
       </div>

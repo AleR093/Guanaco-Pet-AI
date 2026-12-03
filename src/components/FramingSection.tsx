@@ -22,7 +22,7 @@ export default function FramingSection({ image, imageUrl, styleName }: Props) {
     <section id="enmarcado" aria-labelledby="frame-title" className="scroll-mt-20 space-y-5">
       <div>
         <h3 id="frame-title" className="flex items-center gap-2 text-xl font-extrabold text-white">
-          <Frame className="h-6 w-6 text-[#FFD100]" /> Llévalo a tu casa enmarcado
+          <Frame className="h-6 w-6 text-oro" /> Llévalo a tu casa enmarcado
         </h3>
         <p className="mt-1 text-sm text-zinc-400">
           Tu bicho como «{styleName}» en la pared. Elegí el tamaño y te lo llevamos.
@@ -62,21 +62,21 @@ export default function FramingSection({ image, imageUrl, styleName }: Props) {
               className={clsx(
                 "flex items-center justify-between gap-3 rounded-2xl border-2 p-4 text-left transition active:scale-[0.98]",
                 active
-                  ? "border-[#FFD100] bg-[#0047AB]/30"
+                  ? "border-oro bg-anil/30"
                   : "border-zinc-800 bg-zinc-900 hover:border-zinc-600",
               )}
             >
               <span>
                 <span className="flex items-center gap-1.5 font-extrabold text-white">
                   {o.name}
-                  {active && <Check className="h-4 w-4 text-[#FFD100]" />}
+                  {active && <Check className="h-4 w-4 text-oro" />}
                 </span>
                 <span className="block text-sm text-zinc-400">
                   {o.size} · {o.use}
                 </span>
                 {!o.framed && <span className="text-xs text-zinc-500">Opcional, sin marco</span>}
               </span>
-              <span className="text-lg font-black text-[#FFD100]">${o.price.toFixed(2)}</span>
+              <span className="text-lg font-black text-oro">${o.price.toFixed(2)}</span>
             </button>
           );
         })}
@@ -85,7 +85,7 @@ export default function FramingSection({ image, imageUrl, styleName }: Props) {
       <button
         type="button"
         onClick={() => setCheckout(true)}
-        className="w-full rounded-2xl bg-[#FFD100] py-4 text-lg font-extrabold text-zinc-900 shadow-xl transition hover:bg-[#f2c600] active:scale-[0.98]"
+        className="w-full rounded-2xl border border-white/15 bg-anil py-4 text-lg font-extrabold text-white shadow-xl transition hover:bg-anil-claro active:scale-[0.98]"
       >
         Pedir mi cuadro · {usd(option.price)}
       </button>

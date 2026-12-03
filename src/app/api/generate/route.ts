@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { STYLES, type StyleId } from "@/data/styles";
+import { clientIp, rateLimit } from "@/lib/rateLimit";
 import { GENERATIONS_BUCKET, supabase } from "@/lib/supabase";
 
 export const maxDuration = 60;
@@ -200,6 +201,14 @@ export async function POST(req: Request) {
   if (!key) {
     console.error("[api/generate] FAL_KEY no está definida (¿falta en .env.local o no reiniciaste `next dev`?).");
     return fail("El servicio de IA no está configurado todavía (falta FAL_KEY).", 503);
+  }
+  // Solo cuentan las solicitudes válidas que van a gastar créditos de Fal.ai.
+  const retryAfter = rateLimit(clientIp(req.headers));
+  if (retryAfter > 0) {
+    return NextResponse.json(
+      { error: `Llegaste al límite de transformaciones. Probá de nuevo en ${Math.ceil(retryAfter / 60)} min.` },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
   }
   try {
     const result = await generateWithFal(key, image, PROMPTS[style.id], species);
