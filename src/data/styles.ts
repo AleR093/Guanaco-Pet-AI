@@ -1,5 +1,5 @@
 export const STYLE_GROUPS = [
-  { id: "petmorph", label: "Estilos PetMorph" },
+  { id: "petmorph", label: "Estilos" },
   { id: "patria", label: "Patria 🇸🇻" },
 ] as const;
 
